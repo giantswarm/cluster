@@ -1471,11 +1471,10 @@ Provider-specific properties that can be set by cluster-$provider chart in order
 | `providerIntegration.resourcesApi.machinePoolResources.enabled` | **Enabled** - Flag that indicates if the machine pool resources are enabled and templated.|**Type:** `boolean`<br/>**Default:** `true`|
 | `providerIntegration.resourcesApi.machinePoolResources.externalAutoscaler` | **External autoscaler** - Configuration for external autoscaler.|**Type:** `object`<br/>|
 | `providerIntegration.resourcesApi.machinePoolResources.externalAutoscaler.enabled` | **Enabled** - Flag that indicates if an external (to CAPI) autoscaler is used.|**Type:** `boolean`<br/>**Default:** `true`|
-| `providerIntegration.teleport` | **Teleport** - Teleport configuration for cluster access|**Type:** `object`<br/>**Default:** `{"enabled":true,"initialJoinToken":"","proxyAddr":"teleport.giantswarm.io:443","version":"16.5.12"}`|
+| `providerIntegration.teleport` | **Teleport** - Teleport configuration for cluster access|**Type:** `object`<br/>**Default:** `{"enabled":true,"initialJoinToken":"","proxyAddr":"teleport.giantswarm.io:443"}`|
 | `providerIntegration.teleport.enabled` | **Enable teleport**|**Type:** `boolean`<br/>|
 | `providerIntegration.teleport.initialJoinToken` | **Teleport initial Node Join Token**|**Type:** `string`<br/>|
 | `providerIntegration.teleport.proxyAddr` | **Teleport proxy address**|**Type:** `string`<br/>|
-| `providerIntegration.teleport.version` | **Teleport version**|**Type:** `string`<br/>|
 | `providerIntegration.useReleases` | **Use releases** - Flag that indicates if the provider is using release resources to get app and component versions.|**Type:** `boolean`<br/>**Default:** `false`|
 | `providerIntegration.workers` | **Provider-specific workers configuration**|**Type:** `object`<br/>|
 | `providerIntegration.workers.defaultNodePools` | **Default node pools**|**Type:** `object`<br/>|
