@@ -1,6 +1,6 @@
 appName: security-bundle
 # repo: giantswarm/security-bundle
-version: 2.5.0
+version: 2.6.0
 
 inCluster: true
 driftDetection: enabled
