@@ -24,15 +24,16 @@ var _ = Describe("cluster-probes clusterName", func() {
 		return yq.Run(manifests, `select(.kind=="ConfigMap" and .metadata.name=="`+name+`-cluster-probes-user-values") | .data.values`)
 	}
 
-	It("passes the cluster name as a string", func() {
-		values := render("awesome")
-		Expect(yq.Run(values, `.clusterName | tag`)).To(Equal("!!str\n"))
-		Expect(yq.Run(values, `.clusterName`)).To(Equal("awesome\n"))
-	})
-
-	It("passes an all-digit cluster name as a string", func() {
-		values := render("12345")
-		Expect(yq.Run(values, `.clusterName | tag`)).To(Equal("!!str\n"))
-		Expect(yq.Run(values, `.clusterName`)).To(Equal("12345\n"))
-	})
+	DescribeTable("passes the cluster name as a string",
+		func(name string) {
+			values := render(name)
+			Expect(yq.Run(values, `.clusterName | tag`)).To(Equal("!!str\n"))
+			Expect(yq.Run(values, `.clusterName`)).To(Equal(name + "\n"))
+		},
+		Entry("a plain name", "awesome"),
+		Entry("a name made only of digits", "12345"),
+		Entry("a name with a leading zero", "0123"),
+		Entry("a name YAML reads as a float", "1e3"),
+		Entry("a name YAML reads as a bool", "true"),
+	)
 })
