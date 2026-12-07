@@ -13,7 +13,7 @@ defaultValues:
   domainFilters:
   - {{ include "cluster.internal.apps.baseDomain" . }}
   txtOwnerId: giantswarm-io-external-dns
-  txtPrefix: {{ $.Values.global.metadata.name }}
+  txtPrefix: {{ $.Values.global.metadata.name | quote }}
   registry: txt
   annotationFilter: giantswarm.io/external-dns=managed
   ciliumNetworkPolicy:

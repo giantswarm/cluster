@@ -7,4 +7,4 @@ driftDetection: enabled
 
 defaultValues:
   managementCluster: {{ $.Values.global.managementCluster }}
-  clusterID: {{ include "cluster.resource.name" $ }}
+  clusterID: {{ include "cluster.resource.name" $ | quote }}
