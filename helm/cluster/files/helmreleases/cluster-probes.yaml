@@ -10,4 +10,4 @@ defaultValues:
   scrapeTimeout: 10s
   clusterName: {{ .Values.global.metadata.name | quote }}
   baseDomain: {{ .Values.global.connectivity.baseDomain }}
-  apiServerPort: {{ .Values.global.controlPlane.apiServerPort | quote }}
+  apiServerPort: {{ .Values.global.controlPlane.apiServerPort }}
