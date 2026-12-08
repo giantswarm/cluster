@@ -6,4 +6,4 @@ inCluster: true
 driftDetection: enabled
 
 defaultValues:
-  clusterID: {{ include "cluster.resource.name" $ }}
+  clusterID: {{ include "cluster.resource.name" $ | quote }}

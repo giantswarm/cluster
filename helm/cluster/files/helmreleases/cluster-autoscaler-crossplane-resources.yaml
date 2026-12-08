@@ -8,4 +8,4 @@ defaultValues:
   provider:
     name: {{ .Values.providerIntegration.provider }}
   cluster:
-    name: {{ include "cluster.resource.name" . }}
+    name: {{ include "cluster.resource.name" . | quote }}

@@ -12,4 +12,4 @@ defaultValues:
   persistentVolumeClaim:
     retentionPolicyWhenDeleted: Delete
   datastore:
-    name: {{ include "cluster.resource.name" $ }}
+    name: {{ include "cluster.resource.name" $ | quote }}

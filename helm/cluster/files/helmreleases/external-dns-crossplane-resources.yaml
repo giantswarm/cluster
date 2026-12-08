@@ -6,5 +6,5 @@ inCluster: true
 
 defaultValues:
   provider: {{ .Values.providerIntegration.provider }}
-  clusterName: {{ include "cluster.resource.name" . }}
+  clusterName: {{ include "cluster.resource.name" . | quote }}
   baseDomain: {{ include "cluster.internal.apps.baseDomain" . }}

@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Apps: Quote `clusterName` in the cluster-probes values, so a cluster name YAML reads as another type, such as one made only of digits, still reaches the chart as a string. The cluster-probes values schema requires a string.
 - Control Plane: Remove the duplicate `app.kubernetes.io/managed-by` label from the Kamaji PolicyExceptions. The hardcoded `kyverno-policy-operator` value was overridden by `Helm` anyway.
 - Control Plane: The Kamaji etcd PolicyException now matches the etcd Pods and Jobs. A stray `"` at the end of its name pattern meant it matched nothing.
+- Apps: Quote the cluster name in the values of cert-manager-crossplane-resources, cluster-autoscaler, cluster-autoscaler-crossplane-resources, external-dns, external-dns-crossplane-resources, kamaji-etcd, observability-bundle and security-bundle. A cluster name YAML reads as another type, such as one made only of digits, now reaches these charts as a string, which their values schemas require.
 - SELinux: Node bootstrap no longer fails when a file is removed while `restorecon` relabels the node. `restorecon` now ignores removed files.
 - Apps: Pass `apiServerPort` to cluster-probes as an integer, not a quoted string. The cluster-probes values schema requires an integer, so its HelmRelease failed to install.
 
