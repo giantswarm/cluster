@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.7.0] - 2026-12-17
+
 ### Added
 
 - Apps: Add `cilium-extensions` HelmRelease, installed after `cilium`. It holds resources that need Cilium's CRDs, such as the CiliumNodeConfigs for ENI IP pre-allocation per node size. Disabled by default.
@@ -1206,7 +1208,8 @@ For Kubernetes <v1.29, you will need to re-enable it using the respective values
 
 - Update and clean up the template repo.
 
-[Unreleased]: https://github.com/giantswarm/cluster/compare/v9.6.0...HEAD
+[Unreleased]: https://github.com/giantswarm/cluster/compare/v9.7.0...HEAD
+[9.7.0]: https://github.com/giantswarm/cluster/compare/v9.6.0...v9.7.0
 [9.6.0]: https://github.com/giantswarm/cluster/compare/v9.5.0...v9.6.0
 [9.5.0]: https://github.com/giantswarm/cluster/compare/v9.4.0...v9.5.0
 [9.4.0]: https://github.com/giantswarm/cluster/compare/v9.3.0...v9.4.0
