@@ -1,0 +1,37 @@
+{{/*
+EKSConfig (Ignition format) for Flatcar worker node pools of EKS clusters. Like the KubeadmConfig,
+its name ends with a hash of its spec, so that a change rolls the nodes. The provider references it
+in the MachinePool bootstrap with `cluster.internal.workers.eksConfig.name`.
+*/}}
+{{- if $.Values.providerIntegration.resourcesApi.machinePoolResources.enabled }}
+{{- if eq $.Values.providerIntegration.resourcesApi.nodePoolKind "MachinePool" }}
+{{- range $nodePoolName, $nodePoolConfig := $.Values.global.nodePools | default $.Values.providerIntegration.workers.defaultNodePools }}
+{{- $_ := set $ "nodePool" (dict "name" $nodePoolName "config" $nodePoolConfig) }}
+{{- if include "cluster.internal.workers.eksConfig.enabled" $ }}
+apiVersion: bootstrap.cluster.x-k8s.io/v1beta2
+kind: EKSConfig
+metadata:
+  annotations:
+    machine-pool.giantswarm.io/name: {{ include "cluster.resource.name" $ }}-{{ $nodePoolName }}
+    {{- include "cluster.annotations.custom" $ | indent 4 }}
+    {{- if $nodePoolConfig.annotations }}
+    {{- range $key, $val := $nodePoolConfig.annotations }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+    {{- end }}
+  labels:
+    {{- include "cluster.labels.common.all" $ | nindent 4 }}
+    giantswarm.io/machine-pool: {{ include "cluster.resource.name" $ }}-{{ $nodePoolName }}
+    {{- if $nodePoolConfig.labels }}
+    {{- range $key, $val := $nodePoolConfig.labels }}
+    {{ $key }}: {{ $val | quote }}
+    {{- end }}
+    {{- end }}
+  name: {{ include "cluster.internal.workers.eksConfig.name" $ }}
+  namespace: {{ $.Release.Namespace }}
+spec: {{- include "cluster.internal.workers.eksConfig.spec" $ | nindent 2 }}
+---
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
