@@ -143,10 +143,14 @@ storage:
 {{- end }}
 {{- end }}
 
-{{/* The kubelet configuration patch of the KubeadmConfig */}}
+{{/* The kubelet configuration patch of the KubeadmConfig, with the node pool's `maxPods` if set */}}
 {{- define "cluster.internal.workers.eksConfig.kubelet.config" }}
 {{- $_ := include "cluster.internal.get-internal-values" $ }}
-{{- tpl ($.Files.Get "files/etc/kubernetes/patches/kubeletconfiguration.yaml") $ | fromYaml | toYaml }}
+{{- $config := tpl ($.Files.Get "files/etc/kubernetes/patches/kubeletconfiguration.yaml") $ | fromYaml }}
+{{- with $.nodePool.config.maxPods }}
+{{- $_ := set $config "maxPods" (int .) }}
+{{- end }}
+{{- $config | toYaml }}
 {{- end }}
 
 {{/*

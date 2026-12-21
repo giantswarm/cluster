@@ -942,6 +942,13 @@
                     "$ref": "#/$defs/machineHealthCheck",
                     "title": "Machine health check"
                 },
+                "maxPods": {
+                    "type": "integer",
+                    "title": "Maximum pods per node",
+                    "description": "Kubelet `maxPods` of the nodes. Only used by providers that render an EKSConfig (`providerIntegration.workers.eksConfig.enabled`). Without it, the kubelet default of 110 applies.",
+                    "maximum": 250,
+                    "minimum": 1
+                },
                 "maxSize": {
                     "type": "integer",
                     "title": "Max size",

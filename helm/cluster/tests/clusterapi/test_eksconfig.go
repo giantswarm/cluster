@@ -49,6 +49,22 @@ var _ = Describe("EKSConfig for Flatcar worker nodes", func() {
 		Expect(yq.Run(manifests, `select(.kind=="EKSConfig") | .spec.files[] | select(.path=="/etc/kubernetes/patches/kubeletconfiguration.yaml") | .path`)).To(BeEmpty())
 	})
 
+	It("keeps the kubelet default of 110 pods when the node pool sets no maxPods", func() {
+		Expect(yq.Run(manifests, `select(.kind=="EKSConfig") | .spec.kubelet.config | has("maxPods")`)).To(Equal("false\n"))
+	})
+
+	It("sets the node pool's maxPods in kubelet.config", func() {
+		manifests := helm.Template(
+			helm.GetClusterChartDir(),
+			"test-eksconfig-values.yaml",
+			"org-giantswarm",
+			"ekstest",
+			"--set", "providerIntegration.useReleases=false",
+			"--set", "global.nodePools.flat0.maxPods=150",
+		)
+		Expect(yq.Run(manifests, `select(.kind=="EKSConfig") | .spec.kubelet.config.maxPods`)).To(Equal("150\n"))
+	})
+
 	It("turns the join configuration into kubelet flags", func() {
 		flags := yq.Run(manifests, `select(.kind=="EKSConfig") | .spec.kubelet.flags[]`)
 		Expect(flags).To(ContainSubstring("--node-labels=ip=${COREOS_EC2_IPV4_LOCAL},role=worker,giantswarm.io/machine-pool=awesome-flat0,label=flatcar\n"))
