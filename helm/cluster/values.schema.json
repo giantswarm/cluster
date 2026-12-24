@@ -942,6 +942,13 @@
                     "$ref": "#/$defs/machineHealthCheck",
                     "title": "Machine health check"
                 },
+                "maxPods": {
+                    "type": "integer",
+                    "title": "Maximum pods per node",
+                    "description": "Kubelet `maxPods` of the nodes. Only used by providers that render an EKSConfig (`providerIntegration.workers.eksConfig.enabled`). Without it, the kubelet default of 110 applies.",
+                    "maximum": 250,
+                    "minimum": 1
+                },
                 "maxSize": {
                     "type": "integer",
                     "title": "Max size",
@@ -955,6 +962,16 @@
                     "description": "Minimum number of node pool nodes",
                     "maximum": 1000,
                     "minimum": 0
+                },
+                "os": {
+                    "type": "string",
+                    "title": "Operating system",
+                    "description": "Operating system of the nodes. Only used by providers that render an EKSConfig (`providerIntegration.workers.eksConfig.enabled`): node pools with `al2023` get none.",
+                    "enum": [
+                        "flatcar",
+                        "al2023"
+                    ],
+                    "default": "flatcar"
                 },
                 "replicas": {
                     "type": "integer",
@@ -4215,6 +4232,20 @@
                             "patternProperties": {
                                 "^[a-z0-9][-a-z0-9]{3,18}[a-z0-9]$": {
                                     "$ref": "#/$defs/nodePool"
+                                }
+                            }
+                        },
+                        "eksConfig": {
+                            "type": "object",
+                            "title": "EKS config",
+                            "description": "Configuration of the EKSConfig resources that bootstrap Flatcar worker nodes of EKS clusters.",
+                            "additionalProperties": false,
+                            "properties": {
+                                "enabled": {
+                                    "type": "boolean",
+                                    "title": "Enable EKS config",
+                                    "description": "Flag that indicates if an EKSConfig in Ignition format is rendered for each node pool, except node pools with `os: al2023`. The provider references it in the MachinePool bootstrap.",
+                                    "default": false
                                 }
                             }
                         },

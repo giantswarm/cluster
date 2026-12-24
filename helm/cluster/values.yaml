@@ -347,6 +347,8 @@ providerIntegration:
     proxyAddr: teleport.giantswarm.io:443
   useReleases: false
   workers:
+    eksConfig:
+      enabled: false
     kubeadmConfig:
       enabled: true
       ignition:
