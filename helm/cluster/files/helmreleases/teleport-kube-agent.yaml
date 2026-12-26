@@ -1,6 +1,6 @@
 appName: teleport-kube-agent
 # repo: giantswarm/teleport-kube-agent-app
-version: 0.13.0
+version: 0.13.1
 dependsOn:
 - cilium
 - prometheus-operator-crd
