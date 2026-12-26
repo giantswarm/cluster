@@ -3,7 +3,7 @@ module github.com/giantswarm/cluster/helm/cluster/tests
 go 1.26.7
 
 require (
-	github.com/onsi/ginkgo/v2 v2.40.1
+	github.com/onsi/ginkgo/v2 v2.40.4
 	github.com/onsi/gomega v1.47.2
 )
 
